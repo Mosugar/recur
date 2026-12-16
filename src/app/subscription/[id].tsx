@@ -35,7 +35,7 @@ export default function SubscriptionDetailScreen() {
   const preset = SERVICE_PRESETS.find((p) => p.name.toLowerCase() === name.toLowerCase());
   const nextDate = nextPaymentDate(firstPaymentDate, cycle);
   const days = daysUntil(nextDate);
-  const dueLabel = dueSoonLabel(days, t);
+  const dueLabel = dueSoonLabel(days, (key, options) => (options ? t(key, options) : t(key)));
   const monthlyCents = monthlyEquivalentCents(price, cycle);
   const yearlyCents = yearlyEquivalentCents(price, cycle);
 
