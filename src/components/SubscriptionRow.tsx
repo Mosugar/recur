@@ -34,7 +34,7 @@ export function SubscriptionRow({ subscription, onPress, onDelete }: Props) {
 
   const nextDate = nextPaymentDate(firstPaymentDate, cycle);
   const days = daysUntil(nextDate);
-  const dueLabel = dueSoonLabel(days, t);
+  const dueLabel = dueSoonLabel(days, (key, options) => (options ? t(key, options) : t(key)));
   const monthlyCents = monthlyEquivalentCents(price, cycle);
 
   const preset = SERVICE_PRESETS.find((p) => p.name.toLowerCase() === name.toLowerCase());
